@@ -9,16 +9,16 @@ provider-agnostic pipeline as the backbone and layers in each contributor's stro
 - **Base pipeline** — a six-stage agent (`normalize → discover → budgetFilter → evaluate →
   itinerary → budgetValidation`) behind a `TravelAgentProvider` factory, with Zod schemas at
   every trust boundary. The two budget stages are pure code and stay authoritative.
-- **Bear — MCP integration** — a Model Context Protocol layer (`McpClientManager`,
+- **MCP integration** — a Model Context Protocol layer (`McpClientManager`,
   `ToolRegistry`, `ToolExecutor`) plus an autonomous OpenAI tool-calling loop, exposed as a
   third provider (`openai+mcp`) that can feed discovery/evaluation with real external travel
   data. It degrades gracefully to plain LLM, then mock, and never crashes the process.
-- **Nupur — deterministic domain logic** — the evaluate stage is deterministic code
+- **Deterministic domain logic** — the evaluate stage is deterministic code
   (hard-constraint checks before scoring, transparent config-driven weights, honest
   `unknown` handling), the itinerary stage emits a validation object and required/
   recommended/optional tiers with deterministic budget math, orchestration enforces a
   max search-revision cap, and safety-language rules are applied throughout.
-- **Verayn — frontend polish** — scored "boarding pass" recommendation cards and an editable
+- **Frontend polish** — scored "boarding pass" recommendation cards and an editable
   accessible itinerary with adjustment toggles (lower walking / more rest / quieter evenings
   / dietary planning) and an `aria-live` save announcement, layered onto the existing
   TypeScript `PlanWizard` and the accessibility system.
